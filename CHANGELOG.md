@@ -1,3 +1,8 @@
+# 2.1.0
+
+* Update to support 26.4
+* Rework permissions to use fabric permissions v1
+
 # 2.0.14
 
 * Update to support 26.3

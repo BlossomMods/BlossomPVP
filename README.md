@@ -26,12 +26,15 @@ the mod at least once.
 ## Commands & their permissions
 
 - `/pvp` - toggles PVP state; if `defaultActionIsQuery` is `true`, gets PVP state instead  
-  Permission: `blossom.pvp` (default: true)
+  Permission: `blossom-pvp:pvp` (default: ALL)
   - `true` - enables PVP
   - `false` - disabled PVP
   - `query` - gets current PVP state
     - `<player>` - gets PVP state of player
-      Permission: `blossom.pvp.query-player` (default: true)
+      Permission: `blossom-pvp:pvp/query-player` (default: ALL)
+
+For migration from 26.3 or earlier to 26.4 or later, see [the migration guide](https://github.com/BlossomMods/BlossomLib/blob/2.7.0%2B26.4/README.md).
+For use before 26.4, use the migration guide backwards.
 
 ## Translation keys
 

@@ -1,17 +1,18 @@
 package dev.codedsakura.blossom.pvp;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.codedsakura.blossom.lib.BlossomLib;
 import dev.codedsakura.blossom.lib.config.ConfigManager;
-import dev.codedsakura.blossom.lib.permissions.Permissions;
 import dev.codedsakura.blossom.lib.text.TextUtils;
 import dev.codedsakura.blossom.lib.utils.CustomLogger;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.apache.logging.log4j.core.Logger;
 
@@ -32,14 +33,14 @@ public class BlossomPVP implements ModInitializer {
         pvpController = new PVPController();
 
         BlossomLib.addCommand(literal("pvp")
-                .requires(Permissions.require("blossom.pvp", true))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-pvp", "pvp"), true))
                 .executes(this::toggle)
-                .then(argument("state", BoolArgumentType.bool())
+                .then(argument("state", BooleanArgument.bool())
                         .executes(this::change))
                 .then(literal("query")
                         .executes(this::query)
                         .then(argument("player", EntityArgument.player())
-                                .requires(Permissions.require("blossom.pvp.query-player", true))
+                                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-pvp", "pvp/query-player"), true))
                                 .executes(this::queryPlayer))));
     }
 
@@ -66,7 +67,7 @@ public class BlossomPVP implements ModInitializer {
     private int change(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         UUID uuid = player.getUUID();
-        boolean state = BoolArgumentType.getBool(ctx, "state");
+        boolean state = BooleanArgument.getBool(ctx, "state");
 
         if (state) {
             pvpController.enablePVP(uuid);
