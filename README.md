@@ -33,7 +33,7 @@ the mod at least once.
     - `<player>` - gets PVP state of player
       Permission: `blossom-pvp:pvp/query-player` (default: ALL)
 
-For migration from 26.3 or earlier to 26.4 or later, see [the migration guide](https://github.com/BlossomMods/BlossomLib/blob/2.7.0%2B26.4/README.md).
+For migration from 26.3 or earlier to 26.4 or later, see [the migration guide](https://github.com/BlossomMods/BlossomLib/blob/2.7.0%2B26.4/NAMESPACES.md).
 For use before 26.4, use the migration guide backwards.
 
 ## Translation keys
